@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>计算机网络——学习与检测互动平台</title>
+  <style>
+    :root{
+      --blue:#1e88e5;
+      --light:#f4fbff;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --shadow: 0 6px 18px rgba(30, 50, 80, 0.08);
+      font-family: "Microsoft Yahei", "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f6fbff 0%,#ffffff 100%);color:#0f1724}
+    header{background:var(--blue);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    header h1{margin:0;font-size:20px}
+    header p{margin:0;opacity:.95}
+    .container{max-width:1100px;margin:18px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .card{background:var(--card);border-radius:10px;padding:14px;box-shadow:var(--shadow)}
+    .section-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .section-title h2{margin:0;font-size:16px;color:var(--blue)}
+    .small{font-size:13px;color:var(--muted)}
+    .learn-item{border-left:4px solid var(--blue);padding:10px 12px;margin-bottom:10px;border-radius:6px;background:linear-gradient(90deg,rgba(30,136,229,0.03),transparent)}
+    .learn-item h3{margin:0 0 6px 0;font-size:15px}
+    .learn-item p{margin:0;color:#2b3440;line-height:1.6}
+    .question{margin-bottom:12px;padding:10px;border-radius:8px;border:1px dashed #e6eefb;background:#fcfdff}
+    .answers{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+    label.answer{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;cursor:pointer}
+    label.answer input{margin-right:8px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;border:none;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--blue);border:1px solid rgba(30,136,229,0.2)}
+    .result{padding:10px;margin-top:10px;border-radius:8px;background:linear-gradient(180deg,#e8f4ff,#fff);border:1px solid #e0f0ff}
+    .canvas-wrap{height:360px;border:2px dashed #dbeefc;border-radius:8px;position:relative;background:linear-gradient(180deg,#fbfeff,#f7fbff);overflow:hidden}
+    .palette{display:flex;gap:10px;flex-wrap:wrap}
+    .node{width:84px;height:56px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid #d4e9ff;box-shadow:0 6px 12px rgba(30,80,140,0.04);cursor:grab}
+    .draggable{position:absolute;touch-action:none;user-select:none}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border:1px solid #eef6ff;font-size:13px}
+    input[type="text"], textarea, select{padding:8px;border-radius:6px;border:1px solid #dbeefc;width:100%;font-size:13px}
+    .footer{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .open-answer{width:100%;min-height:80px;padding:8px;border-radius:6px;border:1px solid #eef6ff}
+    .note{font-size:12px;color:var(--muted)}
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr;}
+      header{flex-direction:column;align-items:flex-start;gap:6px}
+      .container{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="width:52px;height:52px;border-radius:10px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:700">第1课</div>
+    <div style="min-width:220px">
+      <h1>计算机网络——学习与检测互动平台</h1>
+      <p class="small">七年级信息科技 · 单页自学自测（蓝白风格）</p>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="btn" onclick="window.print()">打印 / 导出为 PDF</button>
+      <button class="btn secondary" onclick="downloadAllCSV()">导出 Excel (CSV)</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <!-- LEFT: 主体 -->
+      <div>
+        <!-- 学习区 -->
+        <div class="card">
+          <div class="section-title">
+            <h2>学习区 · 本节要点</h2>
+            <div class="small">点击各项快速阅读或展开</div>
+          </div>
+
+          <div class="learn-item">
+            <h3>计算机的发展</h3>
+            <p>计算机从使用电子管、晶体管到集成电路再到现代微型化与智能化。发展推动了信息处理能力的跃升。</p>
+          </div>
+
+          <div class="learn-item">
+            <h3>计算机网络的概念</h3>
+            <p>将多台计算机通过通信线路互联，支持数据通信与资源共享（如打印机、文件、数据库）。</p>
+          </div>
+
+          <div class="learn-item">
+            <h3>常见网络设备</h3>
+            <p>网卡（NIC）、交换机（Switch）用于局域网内部连接，路由器（Router）用于不同网络间转发。</p>
+          </div>
+
+          <div class="learn-item">
+            <h3>网络的分类</h3>
+            <p>按覆盖范围分为局域网（LAN）和广域网（WAN）。LAN 覆盖小区域，WAN 跨越广域。</p>
+          </div>
+        </div>
+
+        <!-- 测验区 -->
+        <div class="card" style="margin-top:14px;">
+          <div class="section-title">
+            <h2>测验区 · 检验学习成果</h2>
+            <div class="small">8道题：完成后点击“提交评分”查看得分与解析</div>
+          </div>
+
+          <form id="quizForm">
+            <!-- 1 -->
+            <div class="question" data-qid="1">
+              <div><strong>1.</strong> 计算机网络的核心功能是（ ）</div>
+              <div class="answers">
+                <label class="answer"><input type="radio" name="q1" value="A"> A. 数据通信与资源共享</label>
+                <label class="answer"><input type="radio" name="q1" value="B"> B. 仅用于发送电子邮件</label>
+                <label class="answer"><input type="radio" name="q1" value="C"> C. 仅用于单机游戏</label>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="question" data-qid="2">
+              <div><strong>2.</strong> 下列哪项属于网络设备？（可多选）</div>
+              <div class="answers">
+                <label class="answer"><input type="checkbox" name="q2" value="A"> A. 交换机</label>
+                <label class="answer"><input type="checkbox" name="q2" value="B"> B. 路由器</label>
+                <label class="answer"><input type="checkbox" name="q2" value="C"> C. 操作系统</label>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="question" data-qid="3">
+              <div><strong>3.</strong> 判断题：局域网（LAN）一般覆盖较小的地理区域。（对 / 错）</div>
+              <div class="answers">
+                <label class="answer"><input type="radio" name="q3" value="T"> 对</label>
+                <label class="answer"><input type="radio" name="q3" value="F"> 错</label>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="question" data-qid="4">
+              <div><strong>4.</strong> 计算机发展的早期使用的主要元器件是（ ）</div>
+              <div class="answers">
+                <label class="answer"><input type="radio" name="q4" value="A"> A. 电子管</label>
+                <label class="answer"><input type="radio" name="q4" value="B"> B. 晶体管</label>
+                <label class="answer"><input type="radio" name="q4" value="C"> C. 人工智能芯片</label>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="question" data-qid="5">
+              <div><strong>5.</strong> 填空：通过网络可以从一台计算机发送 ___ 、语音、图像、视频等数据到另一台计算机。</div>
+              <div style="margin-top:8px;"><input type="text" id="q5" placeholder="例如：文本"></div>
+            </div>
+
+            <!-- 6 -->
+            <div class="question" data-qid="6">
+              <div><strong>6.</strong> 哪一项属于资源共享的例子？</div>
+              <div class="answers">
+                <label class="answer"><input type="radio" name="q6" value="A"> A. 多人共用网络中的打印机</label>
+                <label class="answer"><input type="radio" name="q6" value="B"> B. 每人一台独立打印机从不共享</label>
+                <label class="answer"><input type="radio" name="q6" value="C"> C. 仅使用 U 盘拷贝文件</label>
+              </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="question" data-qid="7">
+              <div><strong>7.</strong> 多选：下列哪些属于广域网（WAN）的特点？</div>
+              <div class="answers">
+                <label class="answer"><input type="checkbox" name="q7" value="A"> A. 覆盖范围大</label>
+                <label class="answer"><input type="checkbox" name="q7" value="B"> B. 通常跨越多个地区或国家</label>
+                <label class="answer"><input type="checkbox" name="q7" value="C"> C. 只能在教室内部使用</label>
+              </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="question" data-qid="8">
+              <div><strong>8.</strong> 判断题：如果没有集中管理，银行网点之间的钱款记录可能出现不一致。（对 / 错）</div>
+              <div class="answers">
+                <label class="answer"><input type="radio" name="q8" value="T"> 对</label>
+                <label class="answer"><input type="radio" name="q8" value="F"> 错</label>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <button type="button" class="btn" onclick="submitQuiz()">提交评分</button>
+              <button type="button" class="btn secondary" onclick="resetQuiz()">重置答案</button>
+              <div id="scoreArea" style="margin-left:auto"></div>
+            </div>
+
+            <div id="feedback" style="margin-top:12px"></div>
+          </form>
+        </div>
+
+        <!-- 思考探究与导出 -->
+        <div class="card" style="margin-top:14px;">
+          <div class="section-title">
+            <h2>思考探究 · 导出</h2>
+            <div class="small">开放回答与导出报告</div>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label class="small">开放性问题：如果没有计算机网络，对你的生活有什么影响？</label>
+            <textarea id="openAnswer" class="open-answer" placeholder="请输入你的想法..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" onclick="exportReport()">导出成绩与报告（CSV）</button>
+            <button class="btn secondary" onclick="window.print()">打印 / 导出为 PDF</button>
+            <div style="margin-left:auto" class="note">导出包括测验分数、每题答题、开放性回答、电脑配置、网络结构图片（如果导出过）</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: 实践区 + 绘图 -->
+      <div>
+        <!-- 电脑配置 -->
+        <div class="card">
+          <div class="section-title"><h2>随堂练习 · 我的电脑配置</h2><div class="small">仿教材表格：填写并生成报告</div></div>
+          <table>
+            <thead><tr><th>硬件名称</th><th>规格参数</th></tr></thead>
+            <tbody>
+              <tr><td>内存</td><td><input type="text" id="mem" placeholder="例如：8GB"></td></tr>
+              <tr><td>硬盘</td><td><input type="text" id="disk" placeholder="例如：256GB SSD"></td></tr>
+              <tr><td>CPU</td><td><input type="text" id="cpu" placeholder="例如：Intel i5"></td></tr>
+              <tr><td>网卡</td><td><input type="text" id="nic" placeholder="例如：千兆以太网卡"></td></tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:10px">
+            <table>
+              <thead><tr><th>软件系统</th><th>版本</th></tr></thead>
+              <tbody>
+                <tr><td><input type="text" id="os" placeholder="例如：Windows 10"></td><td><input type="text" id="osver" placeholder="例如：10.0"></td></tr>
+                <tr><td><input type="text" id="app" placeholder="常用应用（例如：WPS）"></td><td><input type="text" id="appver" placeholder="版本号"></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn" onclick="generateConfigReport()">生成配置报告</button>
+            <button class="btn secondary" onclick="downloadConfigCSV()">导出配置 CSV</button>
+          </div>
+
+          <div id="configReport" style="margin-top:12px"></div>
+        </div>
+
+        <!-- 网络绘制 -->
+        <div class="card" style="margin-top:14px;">
+          <div class="section-title"><h2>网络结构绘制区（拖拽）</h2><div class="small">拖出图标或点击添加，摆放并连接，支持导出图片与清空（连线已修复）</div></div>
+
+          <div class="palette" style="margin-bottom:10px">
+            <div class="node" draggable="true" data-type="pc" onclick="pickPalette('pc')">
+              <svg width="36" height="24" viewBox="0 0 24 24"><rect x="1" y="2" width="22" height="14" rx="2" fill="#eaf6ff" stroke="#1e88e5"></rect><rect x="6" y="16" width="12" height="2" fill="#cfeaff"></rect></svg>
+              <div class="label">计算机</div>
+            </div>
+            <div class="node" draggable="true" data-type="switch" onclick="pickPalette('switch')">
+              <svg width="36" height="24" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="10" rx="3" fill="#fff7e6" stroke="#f59e0b"></rect></svg>
+              <div class="label">交换机</div>
+            </div>
+            <div class="node" draggable="true" data-type="router" onclick="pickPalette('router')">
+              <svg width="36" height="24" viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="12" rx="3" fill="#f0fff4" stroke="#10b981"></rect></svg>
+              <div class="label">路由器</div>
+            </div>
+            <button class="btn secondary" id="clearBtn">清空画布</button>
+            <button class="btn" id="autoBtn">自动连线</button>
+          </div>
+
+          <div class="canvas-wrap" id="canvas">
+            <!-- SVG 层用于连线 -->
+            <svg id="connectionLines" width="100%" height="100%" style="position:absolute;left:0;top:0;pointer-events:none"></svg>
+            <!-- 节点将被添加为绝对定位子元素 -->
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <button class="btn" id="exportCanvasBtn">导出网络结构为 PNG</button>
+            <button class="btn secondary" id="captureForReportBtn">将当前网络图保存到报告</button>
+            <div class="note" style="margin-left:auto">提示：拖动节点可调整位置；双击节点可重命名。</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:14px" class="note">说明：将文件保存为 index.html 后可直接打开。若要班级集中管理或收集学生答案，需要服务器端支持（可进一步定制）。</div>
+  </div>
+
+  <script>
+    /* ========== Quiz 答案配置 ========== */
+    const quizAnswers = {
+      q1: {type:'single', answer:'A', score:1, explanation:'计算机网络的核心功能是数据通信与资源共享。'},
+      q2: {type:'multi', answer:['A','B'], score:1.5, explanation:'交换机和路由器是网络设备，操作系统不是硬件设备。'},
+      q3: {type:'single', answer:'T', score:1, explanation:'局域网通常覆盖较小的地理区域。'},
+      q4: {type:'single', answer:'A', score:1, explanation:'早期计算机使用电子管。'},
+      q5: {type:'text', answer:'文本', score:1, explanation:'网络可以传送文本、语音、图像、视频等。'},
+      q6: {type:'single', answer:'A', score:1, explanation:'多人共用网络中的打印机是资源共享的例子。'},
+      q7: {type:'multi', answer:['A','B'], score:1.5, explanation:'广域网覆盖范围大且通常跨越地区或国家。'},
+      q8: {type:'single', answer:'T', score:1, explanation:'缺乏集中管理会导致数据不一致。'}
+    };
+
+    function resetQuiz(){
+      document.getElementById('quizForm').reset();
+      document.getElementById('feedback').innerHTML='';
+      document.getElementById('scoreArea').innerHTML='';
+    }
+
+    function submitQuiz(){
+      const feedback = [];
+      let total=0, maxTotal=0;
+      for(const q in quizAnswers){
+        const cfg = quizAnswers[q];
+        maxTotal += cfg.score;
+        if(cfg.type === 'single'){
+          const el = document.querySelector('[name="'+q+'"]:checked');
+          const val = el ? el.value : null;
+          if(val === cfg.answer){
+            total += cfg.score;
+            feedback.push(`<div><strong>${q.slice(1)}.</strong> 回答正确 ✅ <span class="small">解析：${cfg.explanation}</span></div>`);
+          } else {
+            feedback.push(`<div><strong>${q.slice(1)}.</strong> 回答错误 ❌ 正确答案：${cfg.answer}；<span class="small">解析：${cfg.explanation}</span></div>`);
+          }
+        } else if(cfg.type === 'multi'){
+          const chosen = Array.from(document.querySelectorAll('[name="'+q+'"]:checked')).map(n=>n.value).sort();
+          const correct = cfg.answer.slice().sort();
+          if(JSON.stringify(chosen) === JSON.stringify(correct)){
+            total += cfg.score;
+            feedback.push(`<div><strong>${q.slice(1)}.</strong> 回答正确 ✅ <span class="small">解析：${cfg.explanation}</span></div>`);
+          } else {
+            feedback.push(`<div><strong>${q.slice(1)}.</strong> 部分或全部错误 ❌ 正确答案：${cfg.answer.join(',')}；<span class="small">解析：${cfg.explanation}</span></div>`);
+          }
+        } else if(cfg.type === 'text'){
+          const valRaw = document.getElementById(q).value || '';
+          const val = valRaw.trim().toLowerCase().replace(/\s+/g,'');
+          const expect = cfg.answer.trim().toLowerCase().replace(/\s+/g,'');
+          if(val.includes(expect) || val === expect){
+            total += cfg.score;
+            feedback.push(`<div><strong>${q.slice(1)}.</strong> 回答正确 ✅ <span class="small">解析：${cfg.explanation}</span></div>`);
+          } else {
+            feedback.push(`<div><strong>${q.slice(1)}.</strong> 可能不完全正确 ❌ 建议答案：${cfg.answer}；<span class="small">解析：${cfg.explanation}</span></div>`);
+          }
+        }
+      }
+      const percent = Math.round((total/maxTotal)*100);
+      document.getElementById('scoreArea').innerHTML = `<div class="result"><strong>得分：</strong> ${total.toFixed(1)} / ${maxTotal} （${percent}%）</div>`;
+      document.getElementById('feedback').innerHTML = feedback.join('<hr style="border:none;border-top:1px dashed #e6f2ff;margin:8px 0">');
+      window._lastQuizResult = {score: total, max: maxTotal, percent, details: feedback};
+    }
+
+    /* ========== 配置报告 ========== */
+    function generateConfigReport(){
+      const mem = document.getElementById('mem').value || '未填写';
+      const disk = document.getElementById('disk').value || '未填写';
+      const cpu = document.getElementById('cpu').value || '未填写';
+      const nic = document.getElementById('nic').value || '未填写';
+      const os = document.getElementById('os').value || '未填写';
+      const osver = document.getElementById('osver').value || '未填写';
+      const app = document.getElementById('app').value || '未填写';
+      const appver = document.getElementById('appver').value || '未填写';
+      const html = `<div style="padding:10px;border-radius:6px;background:#fbfeff;border:1px solid #e7f5ff">
+        <strong>配置报告</strong>
+        <ul>
+          <li>内存：${escapeHtml(mem)}</li>
+          <li>硬盘：${escapeHtml(disk)}</li>
+          <li>CPU：${escapeHtml(cpu)}</li>
+          <li>网卡：${escapeHtml(nic)}</li>
+          <li>操作系统：${escapeHtml(os)} ${escapeHtml(osver)}</li>
+          <li>常用应用：${escapeHtml(app)} ${escapeHtml(appver)}</li>
+        </ul>
+      </div>`;
+      document.getElementById('configReport').innerHTML = html;
+      window._lastConfig = {mem,disk,cpu,nic,os,osver,app,appver};
+    }
+
+    function downloadConfigCSV(){
+      generateConfigReport();
+      const cfg = window._lastConfig || {};
+      const rows = [
+        ['项','值'],
+        ['内存',cfg.mem||''],
+        ['硬盘',cfg.disk||''],
+        ['CPU',cfg.cpu||''],
+        ['网卡',cfg.nic||''],
+        ['操作系统',cfg.os||''],
+        ['操作系统版本',cfg.osver||''],
+        ['常用应用',cfg.app||''],
+        ['应用版本',cfg.appver||'']
+      ];
+      downloadCSV(rows, 'computer_config.csv');
+    }
+
+    function downloadCSV(rows, filename='export.csv'){
+      const csv = rows.map(r => r.map(c => '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    /* ========== 综合导出（CSV） ========== */
+    function exportReport(){
+      if(!window._lastQuizResult){
+        alert('请先点击“提交评分”完成测验，再导出报告。');
+        return;
+      }
+      generateConfigReport();
+      const rows = [];
+      rows.push(['学生测验报告','']);
+      rows.push(['测验得分', window._lastQuizResult.score+' / '+window._lastQuizResult.max + ' ('+window._lastQuizResult.percent+'%)']);
+      rows.push([]);
+      rows.push(['题目编号','反馈']);
+      for(const line of window._lastQuizResult.details){
+        const text = line.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+        rows.push(['', text]);
+      }
+      rows.push([]);
+      rows.push(['开放性回答', document.getElementById('openAnswer').value || '未填写']);
+      rows.push([]);
+      rows.push(['电脑配置','']);
+      const cfg = window._lastConfig || {};
+      rows.push(['内存', cfg.mem || '']);
+      rows.push(['硬盘', cfg.disk || '']);
+      rows.push(['CPU', cfg.cpu || '']);
+      rows.push(['网卡', cfg.nic || '']);
+      rows.push(['操作系统', (cfg.os||'') + ' ' + (cfg.osver||'')]);
+      rows.push(['应用', (cfg.app||'') + ' ' + (cfg.appver||'')]);
+      if(window._lastCanvasImageName){
+        rows.push([]);
+        rows.push(['网络结构截图文件', window._lastCanvasImageName]);
+      }
+      downloadCSV(rows, 'student_report.csv');
+      if(window._lastCanvasImage){
+        const link = document.createElement('a');
+        link.href = window._lastCanvasImage;
+        link.download = window._lastCanvasImageName || 'network_structure.png';
+        link.click();
+      }
+      alert('已导出 CSV（Excel 可打开）。若网络结构已导出，也会单独下载图片。');
+    }
+
+    function downloadAllCSV(){
+      // 包括测验（若未提交则提示）和配置
+      if(!window._lastQuizResult){
+        if(!confirm('检测到您尚未提交测验，是否仅导出当前配置？ 点击“确定”只导出配置，点击“取消”可先提交测验后再导出。')) {
+          return;
+        } else {
+          downloadConfigCSV();
+          return;
+        }
+      } else {
+        exportReport();
+      }
+    }
+
+    /* ========== Canvas & SVG 绘图 系统（节点拖拽 + SVG 连线） ========== */
+    const canvas = document.getElementById('canvas');
+    const svgLines = document.getElementById('connectionLines');
+    let draggingNode = null;
+    let offset = {x:0,y:0};
+    let nodeCounter = 0;
+
+    function pickPalette(type){ // 点击 palette 时添加节点到画布中央附近
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.max(8, Math.round(rect.width/2 - 60 + (Math.random()*40-20)));
+      const y = Math.max(8, Math.round(rect.height/2 - 20 + (Math.random()*40-20)));
+      createNode(type, x, y);
+    }
+
+    function createNode(type, x, y){
+      nodeCounter++;
+      const el = document.createElement('div');
+      el.className = 'draggable';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.width = '130px';
+      el.style.height = '64px';
+      el.dataset.id = 'node'+nodeCounter;
+      el.dataset.type = type;
+      el.style.zIndex = 2;
+
+      let inner = '';
+      if(type === 'pc'){
+        inner = `<div style="display:flex;gap:10px;padding:8px;align-items:center">
+                  <div style="width:44px;height:36px;border-radius:6px;background:#eaf6ff;border:1px solid #bfe6ff;display:grid;place-items:center">PC</div>
+                  <div style="flex:1">
+                    <div class="node-title" style="font-weight:600">计算机</div>
+                    <div style="font-size:12px;color:${getComputedStyle(document.documentElement).getPropertyValue('--muted')};">双击重命名</div>
+                  </div>
+                </div>`;
+      } else if(type === 'switch'){
+        inner = `<div style="display:flex;gap:10px;padding:8px;align-items:center">
+                  <div style="width:44px;height:36px;border-radius:6px;background:#fff7e6;border:1px solid #fde9c2;display:grid;place-items:center">SW</div>
+                  <div style="flex:1">
+                    <div class="node-title" style="font-weight:600">交换机</div>
+                    <div style="font-size:12px;color:${getComputedStyle(document.documentElement).getPropertyValue('--muted')};">双击重命名</div>
+                  </div>
+                </div>`;
+      } else {
+        inner = `<div style="display:flex;gap:10px;padding:8px;align-items:center">
+                  <div style="width:44px;height:36px;border-radius:6px;background:#f0fff4;border:1px solid #c9efd7;display:grid;place-items:center">RT</div>
+                  <div style="flex:1">
+                    <div class="node-title" style="font-weight:600">路由器</div>
+                    <div style="font-size:12px;color:${getComputedStyle(document.documentElement).getPropertyValue('--muted')};">双击重命名</div>
+                  </div>
+                </div>`;
+      }
+
+      el.innerHTML = inner;
+      canvas.appendChild(el);
+
+      // pointer events for drag
+      el.addEventListener('pointerdown', function(e){
+        draggingNode = el;
+        el.setPointerCapture(e.pointerId);
+        const r = el.getBoundingClientRect();
+        const c = canvas.getBoundingClientRect();
+        offset.x = e.clientX - r.left;
+        offset.y = e.clientY - r.top;
+      });
+      el.addEventListener('pointermove', function(e){
+        if(!draggingNode || draggingNode !== el) return;
+        const c = canvas.getBoundingClientRect();
+        let nx = e.clientX - c.left - offset.x;
+        let ny = e.clientY - c.top - offset.y;
+        nx = Math.max(6, Math.min(c.width - 130 - 6, nx));
+        ny = Math.max(6, Math.min(c.height - 64 - 6, ny));
+        el.style.left = nx + 'px';
+        el.style.top = ny + 'px';
+        // 更新连线位置（实时）
+        updateConnections();
+      });
+      el.addEventListener('pointerup', function(e){
+        if(el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+        draggingNode = null;
+      });
+
+      // double click to rename
+      el.addEventListener('dblclick', function(){
+        const newn = prompt('请输入节点名称（可留空）', '');
+        if(newn !== null){
+          const titleEl = el.querySelector('.node-title');
+          if(titleEl) titleEl.textContent = newn || (type === 'pc' ? '计算机' : (type === 'switch' ? '交换机' : '路由器'));
+        }
+      });
+
+      // allow removing a node by right click
+      el.addEventListener('contextmenu', function(e){
+        e.preventDefault();
+        if(confirm('是否删除此节点？')){
+          el.remove();
+          updateConnections();
+        }
+      });
+    }
+
+    // palette dragstart for drag-drop
+    document.querySelectorAll('.palette .node').forEach(p=>{
+      p.addEventListener('dragstart', e=>{
+        e.dataTransfer.setData('text/plain', p.dataset.type);
+      });
+    });
+    canvas.addEventListener('dragover', e=>{ e.preventDefault(); });
+    canvas.addEventListener('drop', e=>{
+      e.preventDefault();
+      const t = e.dataTransfer.getData('text/plain');
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left - 60;
+      const y = e.clientY - rect.top - 30;
+      createNode(t, Math.max(6,x), Math.max(6,y));
+      updateConnections();
+    });
+
+    // 清空画布：移除所有节点 & 清除 SVG 连线
+    document.getElementById('clearBtn').addEventListener('click', function(){
+      if(!confirm('确定要清空画布（包括所有节点与连线）吗？')) return;
+      // remove nodes
+      Array.from(canvas.querySelectorAll('.draggable')).forEach(n => n.remove());
+      // clear svg lines
+      while(svgLines.firstChild) svgLines.removeChild(svgLines.firstChild);
+      // reset saved image
+      window._lastCanvasImage = null;
+      window._lastCanvasImageName = null;
+      alert('画布已清空。');
+    });
+
+    // 自动连线：示意性实现 —— 连近距离节点
+    document.getElementById('autoBtn').addEventListener('click', function(){
+      autoConnect();
+    });
+
+    function autoConnect(){
+      // clear existing lines
+      while(svgLines.firstChild) svgLines.removeChild(svgLines.firstChild);
+      const nodes = Array.from(canvas.querySelectorAll('.draggable'));
+      if(nodes.length < 2) return;
+      const rect = canvas.getBoundingClientRect();
+      const coords = nodes.map(n=>{
+        const r = n.getBoundingClientRect();
+        return {id: n.dataset.id, x: r.left - rect.left + r.width/2, y: r.top - rect.top + r.height/2};
+      });
+      // connect pairs if within threshold
+      for(let i=0;i<coords.length;i++){
+        for(let j=i+1;j<coords.length;j++){
+          const dx = coords[i].x - coords[j].x;
+          const dy = coords[i].y - coords[j].y;
+          const d = Math.sqrt(dx*dx+dy*dy);
+          if(d < 260){
+            const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+            line.setAttribute('x1', coords[i].x);
+            line.setAttribute('y1', coords[i].y);
+            line.setAttribute('x2', coords[j].x);
+            line.setAttribute('y2', coords[j].y);
+            line.setAttribute('stroke', '#9fd4ff');
+            line.setAttribute('stroke-width','2');
+            line.setAttribute('stroke-linecap','round');
+            svgLines.appendChild(line);
+          }
+        }
+      }
+    }
+
+    // 更新连线（简单策略：重新自动连线）
+    function updateConnections(){
+      // Keep it simple: re-run autoConnect to refresh lines based on current positions
+      autoConnect();
+    }
+
+    /* 导出网络结构为 PNG（通过将 SVG + HTML 节点序列化到 SVG foreignObject） */
+    document.getElementById('exportCanvasBtn').addEventListener('click', function(){
+      exportCanvasAsImage();
+    });
+
+    // 将当前网络图保存到报告（将 lastCanvasImage 存起来）
+    document.getElementById('captureForReportBtn').addEventListener('click', function(){
+      exportCanvasAsImage(true);
+    });
+
+    function exportCanvasAsImage(saveOnly=false){
+      // Clone canvas element and inline styles for serialization
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+      // Create a temporary SVG that contains a foreignObject with the canvas HTML
+      const clone = canvas.cloneNode(true);
+
+      // Remove pointer events to avoid issues
+      clone.style.pointerEvents = 'none';
+
+      // Serialize clone to string
+      // To improve compatibility, remove interactive attributes that may break serialization
+      clone.querySelectorAll('.draggable').forEach(n => {
+        n.removeAttribute('onpointerdown');
+        n.removeAttribute('onpointermove');
+        n.removeAttribute('onpointerup');
+      });
+
+      // Convert node elements to plain content (they are divs containing inline styles)
+      const serializedCanvas = new XMLSerializer().serializeToString(clone)
+        .replace(/#/g, '%23') // escape # for data URI
+        .replace(/&nbsp;/g, ' ');
+
+      const svgSource = '<?xml version="1.0" encoding="utf-8"?>\n' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '">' +
+        '<foreignObject width="100%" height="100%">' +
+        serializedCanvas +
+        '</foreignObject></svg>';
+
+      const svgBlob = new Blob([svgSource], {type: 'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = function(){
+        const c = document.createElement('canvas');
+        c.width = width * 2; c.height = height * 2; // higher res
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        const dataUrl = c.toDataURL('image/png');
+        const filename = 'network_structure.png';
+        // offer download
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        a.click();
+        // store for including in report
+        window._lastCanvasImage = dataUrl;
+        window._lastCanvasImageName = filename;
+        if(!saveOnly) alert('网络结构已导出为 PNG（文件名：' + filename + '）。它也会被包含在后续导出的 CSV 中。');
+      };
+      img.onerror = function(){
+        URL.revokeObjectURL(url);
+        alert('当前浏览器不支持将画布导出为图片（一些浏览器策略或安全限制导致）。建议使用系统截图或“打印为 PDF”。');
+      };
+      img.src = url;
+    }
+
+    /* ========== 辅助功能 ========== */
+    // Escape HTML already defined above
+
+    /* ========== 初始化与提示 ========== */
+    (function init(){
+      // make canvas area clickable to add a PC quickly (double-click add)
+      canvas.addEventListener('dblclick', function(e){
+        // only add if double-click on empty area
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left - 60;
+        const y = e.clientY - rect.top - 30;
+        createNode('pc', Math.max(6,x), Math.max(6,y));
+        updateConnections();
+      });
+      // Add keyboard shortcut: Ctrl+E export canvas
+      document.addEventListener('keydown', function(e){
+        if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e'){
+          exportCanvasAsImage();
+        }
+      });
+    })();
+
+    // End of script
+  </script>
+</body>
+</html>
